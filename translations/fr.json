@@ -1,6 +1,13 @@
 {
   "brand": "Objets trouvés Tongji",
   "board": "Annonces",
+  "favorites": "Favoris",
+  "bookmark": "Ajouter aux favoris",
+  "unstar": "Retirer des favoris",
+  "guestHint": "Sans connexion, les favoris restent dans ce navigateur. Vous pouvez les importer après connexion à UniGun.",
+  "syncedHint": "UniGun synchronise uniquement les identifiants des annonces publiques enregistrées. Votre clé de gestion reste nécessaire pour gérer vos annonces et lire les indices.",
+  "emptyFavorites": "Sélectionnez l’étoile à côté d’une annonce pour l’enregistrer.",
+  "starError": "Échec de la mise à jour des favoris. Réessayez plus tard.",
   "mine": "Mes annonces",
   "guide": "Mode d’emploi",
   "publish": "Publier",

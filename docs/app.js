@@ -1,4 +1,5 @@
 import { campuses, categories, matches, normalized, shanghaiDate, dayMs, hasPrivateInfo } from './shared.js';
+import { mountUniGun } from './unigun.js';
 
 const $ = (selector, node = document) => node.querySelector(selector);
 const $$ = (selector, node = document) => [...node.querySelectorAll(selector)];
@@ -6,6 +7,8 @@ const words = JSON.parse($('#translations').textContent);
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const api = local ? '' : 'https://lost-api.hachile.org';
 const keyName = 'tongji-lost-key-v1';
+const starsKey = 'tongji-lost-stars-v1';
+let favorites = new Set();
 const modal = $('#modal');
 const body = $('#modal-body');
 const languages = $('.languages');
@@ -94,7 +97,7 @@ const filter = {
 };
 
 function currentPage() {
-  return valid(location.hash.slice(1), ['mine', 'guide'], 'board');
+  return valid(location.hash.slice(1), ['mine', 'saved', 'guide'], 'board');
 }
 
 function setQuery(name, value) {
@@ -132,7 +135,7 @@ function showPage() {
     if (el.dataset.page === page) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   });
-  document.title = words.brand + ' | ' + words[page];
+  document.title = words.brand + ' | ' + (page === 'saved' ? words.favorites : words[page]);
   render();
 }
 
@@ -148,12 +151,19 @@ function photo(post) {
   return api + '/api/posts/' + post.id + '/photo';
 }
 
+function star(id) {
+  const active = favorites.has(id);
+  const label = active ? words.unstar : words.bookmark;
+  return `<button class="star-button" type="button" data-star="${id}" aria-pressed="${active}"
+    aria-label="${html(label)}" title="${html(label)}">${active ? '★' : '☆'}</button>`;
+}
+
 function row(post, mine = false) {
   const pic = post.hasPhoto ? photo(post) : '/assets/' + post.category + '.webp';
   const count = mine && currentTab === 'posts' ? data.inbox.filter(c => c.post_id === post.id).length : 0;
   const label = post.closed ? 'closed' : post.kind;
   const date = format.format(new Date(post.day));
-  return `<button class="row" data-post="${post.id}">
+  const content = `<button class="row" data-post="${post.id}">
     <span class="thumb ${post.hasPhoto ? 'with-photo' : ''}"><img src="${pic}" alt="" loading="lazy"></span>
     <span class="row-text">
       <span class="row-title"><span class="badge ${label}">${words[label]}</span><strong>${html(post.title)}</strong></span>
@@ -162,13 +172,14 @@ function row(post, mine = false) {
       ${count ? '<span class="count">' + words.received + ' (' + count + ')</span>' : ''}
     </span>${icon('ChevronRight')}
   </button>`;
+  return mine || post.closed ? content : `<div class="public-row">${content}${star(post.id)}</div>`;
 }
 
 function render() {
   const page = currentPage();
   if (page === 'guide') return;
   const mine = page === 'mine';
-  const results = $(mine ? '#my-list' : '#results');
+  const results = $(mine ? '#my-list' : page === 'saved' ? '#favorites-list' : '#results');
   if (loading) {
     results.innerHTML = '<p class="wait">' + words.loading + '</p>';
     return;
@@ -179,7 +190,12 @@ function render() {
   }
   let items;
   let empty;
-  if (mine) {
+  if (page === 'saved') {
+    // Closed or expired notices can still be unstarred without accessing private records.
+    const visible = new Map(notices.map(post => [post.id, post]));
+    items = [...favorites].reverse().map(id => visible.get(id) || {id, unavailable: true});
+    empty = emptyState(words.emptyFavorites);
+  } else if (mine) {
     items = currentTab === 'posts' ? data.posts : data.sent.map(c => notices.find(p => p.id === c.post_id)).filter(Boolean);
     empty = emptyState(currentTab === 'posts' ? words.noneMine : words.noneClues);
   } else {
@@ -195,7 +211,9 @@ function render() {
     const filtered = terms.length || filter.category !== 'allCat' || filter.campus || filter.kind !== 'all';
     empty = filtered ? emptyState(words.noResults, `<button class="text-link" data-action="reset">${words.reset}</button>`) : emptyState(words.empty);
   }
-  results.innerHTML = items.length ? items.slice(0, limit).map(p => row(p, mine)).join('') : empty;
+  results.innerHTML = items.length ? items.slice(0, limit).map(p => p.unavailable
+    ? `<div class="public-row"><p class="row hint">${words.unavailable}</p>${star(p.id)}</div>`
+    : row(p, mine)).join('') : empty;
   if (items.length > limit) results.insertAdjacentHTML('beforeend', `<button class="more text-link" data-action="more">${words.more}</button>`);
 }
 
@@ -326,6 +344,7 @@ function detail(id, previous = null) {
     add(reply, () => replyDialog(post, reply, reopen), 'primary', 'MessageSquare');
   }
   if (!post.closed) add(words.share, () => copy(location.origin + location.pathname + '?post=' + id), 'outline', 'Share2');
+  if (!post.closed && notices.some(p => p.id === id)) buttons.insertAdjacentHTML('beforeend', star(id));
   if (owned) add(words.delete, () => confirmChange(words.delete, words.deleteHint, 'posts/'+id, 'DELETE', reopen), 'danger');
   if (post.closed) return;
   if (owned) {
@@ -541,6 +560,13 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || busy) return;
   const { open, action, category, kind, post, tab } = button.dataset;
+  const id = button.dataset.star;
+  if (id && (favorites.has(id) || notices.some(p => p.id === id))) {
+    account.toggle(id).then(ok => {
+      if (!ok) toast($('#unigun .ug-status')?.textContent || words.starError);
+    });
+    return;
+  }
   if (open === 'key') keyDialog();
   else if (open) compose(open === 'new' ? 'lost' : open);
   if (kind) updateFilters({ kind });
@@ -585,6 +611,23 @@ window.addEventListener('storage', event => {
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !modal.open && !loading && currentPage() !== 'guide') refresh();
+});
+// UniGun stores public notice IDs only. The management key stays on the device.
+const account = mountUniGun({
+  site: 'lost', root: $('#unigun'), lang: document.documentElement.lang === 'zh-Hant' ? 'fz' : document.documentElement.lang,
+  read: () => JSON.parse(localStorage.getItem(starsKey) || '[]'),
+  write: ids => localStorage.setItem(starsKey, JSON.stringify(ids)),
+  valid: id => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id),
+  onChange(ids, user) {
+    favorites = ids;
+    $('#favorites-hint').textContent = user ? words.syncedHint : words.guestHint;
+    render();
+    $$('[data-star]', modal).forEach(button => {
+      if (favorites.has(button.dataset.star) !== (button.getAttribute('aria-pressed') === 'true')) {
+        button.outerHTML = star(button.dataset.star);
+      }
+    });
+  }
 });
 updateFilters({});
 showPage();

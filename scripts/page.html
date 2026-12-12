@@ -11,9 +11,9 @@
   {{links}}
   <link rel="icon" href="/assets/mark.svg">
   <link rel="preload" as="image" href="/assets/campus.webp">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=unigun">
   <script type="application/json" id="translations">{{translations}}</script>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=unigun"></script>
 </head>
 <body>
   <header class="header">
@@ -34,6 +34,10 @@
     </div>
   </header>
   <main class="wrap">
+    <div class="account-bar">
+      <a href="#saved" data-page="saved"><span aria-hidden="true">★</span> {{favorites}}</a>
+      <div id="unigun"></div>
+    </div>
     <section data-view="board">
       <section class="hero">
         <img class="scene" src="/assets/campus.webp" alt="" width="2098" height="749" fetchpriority="high">
@@ -76,6 +80,11 @@
           </button>
         </aside>
       </div>
+    </section>
+    <section data-view="saved" hidden class="subpage">
+      <header><h1>{{favorites}}</h1><a class="text-link" href="#board">{{board}}</a></header>
+      <p id="favorites-hint" class="hint">{{guestHint}}</p>
+      <div class="panel" id="favorites-list" aria-live="polite"></div>
     </section>
     <section data-view="mine" hidden class="subpage">
       <header><h1>{{mine}}</h1><button class="outline" data-open="key"><i data-icon="KeyRound"></i>{{key}}</button></header>

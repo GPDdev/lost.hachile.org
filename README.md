@@ -29,6 +29,8 @@
 
 ## 管理码和数据保留
 
+- 点公开启事旁的星标后，可在[我的收藏](https://lost.hachile.org/#saved)回看。访客收藏只保存在当前浏览器的 `tongji-lost-stars-v1`。登录 [UniGun](https://unigun.hachile.org/) 后可跨设备同步新收藏，并手动导入本机收藏。退出本站后会恢复显示访客收藏。
+- 仅将公开启事编号作为收藏内容同步到 UniGun。管理码、启事正文、照片、线索与联系方式不参与同步。启事下架后，可在收藏中移除失效记录。登录账号不会授予启事管理权限。
 - 浏览器把随机生成的 256 位管理码保存在 `localStorage` 的 `tongji-lost-key-v1` 中。服务器保存其 SHA-256 摘要。换设备或清除浏览器数据前，请在「我的发布」中复制管理码并妥善保管。导入会切换当前身份，原管理码丢失后无法找回。
 - 启事公开展示 30 天。发送者可以撤回线索。线索和联系方式保存在 D1 中，由接口控制访问权限，未做端到端加密。
 - 解决启事会移除公开记录并删除照片和线索。发布者还可彻底删除启事。到期数据立即停止展示，定时任务每天清理过期记录。
@@ -46,6 +48,12 @@ npm run dev
 ```
 
 访问 [本地首页](http://127.0.0.1:18873/)，用两个独立浏览器配置分别测试发布和认领。开发服务器使用本机 D1。自动化测试使用内存 SQLite 并检查八种语言页面，不会向线上发布数据。
+
+本地联调账号时，在 `http://localhost:18787/` 启动 UniGun，再用以下命令启动本站并访问 `http://localhost:18795/#saved`。默认开发地址支持访客收藏。
+
+```sh
+npx wrangler dev --local --ip 127.0.0.1 --port 18795 --inspector-port 19795 --assets ./docs --var SITE_ORIGIN:same-origin
+```
 
 - `translations/*.json` 和 `scripts/page.html` 是界面源文件。修改后运行 `npm run build` 生成 `docs/` 下八个入口。
 - `docs/app.js` 和 `docs/style.css` 负责浏览器交互与排版。`docs/shared.js` 定义分类、校区、上海日期和匹配规则。

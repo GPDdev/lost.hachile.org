@@ -1,6 +1,13 @@
 {
   "brand": "Tongji Lost & Found",
   "board": "Noticeboard",
+  "favorites": "Favorites",
+  "bookmark": "Save notice",
+  "unstar": "Remove from favorites",
+  "guestHint": "Guest favorites stay in this browser. Sign in to UniGun to import them if you wish.",
+  "syncedHint": "UniGun syncs only the IDs of public notices you save. You still need your management key to manage posts and read clues.",
+  "emptyFavorites": "Select the star next to a notice to save it.",
+  "starError": "Could not update favorites. Try again later.",
   "mine": "My posts",
   "guide": "How it works",
   "publish": "Post a notice",

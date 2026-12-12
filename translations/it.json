@@ -1,6 +1,13 @@
 {
   "brand": "Oggetti smarriti Tongji",
   "board": "Bacheca",
+  "favorites": "Preferiti",
+  "bookmark": "Salva avviso",
+  "unstar": "Rimuovi dai preferiti",
+  "guestHint": "I preferiti degli ospiti restano in questo browser. Puoi importarli dopo l’accesso a UniGun.",
+  "syncedHint": "UniGun sincronizza solo gli ID degli avvisi pubblici salvati. Per gestire gli avvisi e leggere le segnalazioni serve ancora la chiave di gestione.",
+  "emptyFavorites": "Seleziona la stella accanto a un avviso per salvarlo.",
+  "starError": "Impossibile aggiornare i preferiti. Riprova più tardi.",
   "mine": "I miei annunci",
   "guide": "Guida",
   "publish": "Pubblica",

@@ -1,6 +1,13 @@
 {
   "brand": "Tongji Fundbüro",
   "board": "Pinnwand",
+  "favorites": "Favoriten",
+  "bookmark": "Meldung speichern",
+  "unstar": "Aus Favoriten entfernen",
+  "guestHint": "Als Gast speicherst du Favoriten in diesem Browser. Nach der Anmeldung bei UniGun kannst du sie importieren.",
+  "syncedHint": "UniGun synchronisiert nur die IDs deiner gespeicherten öffentlichen Meldungen. Für die Verwaltung deiner Beiträge und den Zugriff auf Hinweise brauchst du weiterhin deinen Verwaltungsschlüssel.",
+  "emptyFavorites": "Klicke auf den Stern neben einer Meldung, um sie zu speichern.",
+  "starError": "Favoriten konnten nicht aktualisiert werden. Bitte versuche es später erneut.",
   "mine": "Meine Anzeigen",
   "guide": "Anleitung",
   "publish": "Anzeige aufgeben",

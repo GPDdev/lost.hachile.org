@@ -11,6 +11,11 @@ for (const [id, [lang, label]] of Object.entries(locales)) {
     const page = read('docs/' + (id === 'zh' ? '' : id + '/') + 'index.html');
     const strings = JSON.parse(read('translations/' + id + '.json'));
     assert.deepEqual(Object.keys(strings).sort(), base);
+    assert.match(page, /id="unigun"/);
+    assert.match(page, /href="#saved"/);
+    assert.match(page, /data-view="saved"/);
+    assert.match(strings.syncedHint, /UniGun/);
+    assert.match(read('docs/' + (id === 'zh' ? '' : id + '/') + 'terms.html'), /UniGun/);
     assert.ok(page.includes('<html lang="' + lang + '">'));
     assert.ok(!page.includes('{{'));
     const embedded = page.match(/<script type="application\/json" id="translations">(.*?)<\/script>/)[1];
@@ -20,7 +25,7 @@ for (const [id, [lang, label]] of Object.entries(locales)) {
     for (const a of page.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       assert.equal(new URL(a[1], 'https://lost.hachile.org').hostname, 'lost.hachile.org');
     }
-    for (const file of page.matchAll(/(?:src|href)="(\/(?:assets\/[^"]+|app.js|style.css))"/g)) {
+    for (const file of page.matchAll(/(?:src|href)="(\/(?:assets\/[^"?]+|app\.js|style\.css))(?:\?[^"]*)?"/g)) {
       assert.ok(read('docs' + file[1]).length);
     }
   });

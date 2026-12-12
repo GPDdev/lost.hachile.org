@@ -1,6 +1,13 @@
 {
   "brand": "同濟失物招領",
   "board": "資訊大廳",
+  "favorites": "我的收藏",
+  "bookmark": "收藏啟事",
+  "unstar": "取消收藏",
+  "guestHint": "訪客收藏僅儲存在目前的瀏覽器。登入 UniGun 後可選擇匯入。",
+  "syncedHint": "UniGun 僅同步收藏的公開啟事編號。管理發文和查看線索仍需管理碼。",
+  "emptyFavorites": "點選啟事旁的星號即可收藏。",
+  "starError": "收藏更新失敗，請稍後再試。",
   "mine": "我的發佈",
   "guide": "使用指南",
   "publish": "發佈資訊",
