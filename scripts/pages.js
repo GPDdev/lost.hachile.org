@@ -27,7 +27,7 @@ for (const [key, [lang, name]] of entries) {
     return `<article><i data-icon="${icon}"></i><div><h2>${t[id+'Title']}</h2><p>${t[id+'Text']}</p></div></article>`;
   }).join('\n');
   const params = {
-    ...t, lang, name, links, languageLinks, icons, guideContent: guide, path: path(key),
+    ...t, lang, noticeTitle: {"zh": "使用条款与隐私说明", "fz": "使用條款與隱私說明", "en": "Terms and privacy", "ja": "利用規約とプライバシー", "ko": "이용약관 및 개인정보 처리 안내", "de": "Nutzungsbedingungen und Datenschutz", "fr": "Conditions et confidentialité", "it": "Condizioni e privacy"}[key], name, links, languageLinks, icons, guideContent: guide, path: path(key),
     campuses: options(campuses, t), categories: options(categories, t),
     translations: JSON.stringify(source).replaceAll('<', '\\u003c')
   };
