@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tongji Lost &amp; Found | Noticeboard</title>
+  <meta name="description" content="An independent student project at Tongji University. Filter by campus and category, then search by item or place. Post if it’s missing. Related lost or found notices are suggested by campus, category and date.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="same-origin">
+  <link rel="canonical" href="https://lost.hachile.org/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lost.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lost.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://lost.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://lost.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://lost.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://lost.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://lost.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://lost.hachile.org/it/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" as="image" href="/assets/campus.webp">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/json" id="translations">{"brand":"Tongji Lost & Found","board":"Noticeboard","mine":"My posts","guide":"How it works","publish":"Post a notice","language":"Language","heading":"What did you lose?","search":"Search","placeholder":"Item, description or place","suggest":"Try","campusCard":"Student ID","headphones":"Earbuds","keyWord":"Keys","bottle":"Bottle","allCat":"All items","card":"IDs & cards","digital":"Electronics","keys":"Keys","clothes":"Clothing","bags":"Bags","daily":"Daily items","books":"Books & pens","umbrella":"Umbrellas","other":"Other","all":"All posts","lost":"Lost","found":"Found","lostAction":"I lost something","foundAction":"I found something","lostPost":"Report a lost item","foundPost":"Report a found item","campus":"Campus","allCampus":"All campuses","siping":"Siping Road","jiading":"Jiading","zhangwu":"Zhangwu Road","huxi":"Huxi","hubei":"Hubei","otherCampus":"Elsewhere","newest":"Newest first","oldest":"Oldest first","sort":"Sort","empty":"No notices yet","noResults":"No matching notices","reset":"Clear filters","more":"Show more","loading":"Loading…","service":"An independent student project at Tongji University","type":"Notice type","title":"Item name","titleHint":"e.g. Blue canvas bag","category":"Category","select":"Select","place":"Location","placeHint":"e.g. Library entrance","lostDay":"Date lost","foundDay":"Date found","description":"Description","descHint":"Color, appearance or approximate time. Keep one detail private to verify ownership.","optional":"Optional","photo":"Add photo","remove":"Remove","cardPrivacy":"Photos are disabled for IDs and cards to protect personal data.","publicHint":"Notices are public for 30 days. Omit names, student numbers and contact details.","submit":"Publish","cancel":"Cancel","close":"Close","edit":"Edit notice","save":"Save changes","saved":"Saved","posted":"Published. Check My posts for replies.","myNotices":"My notices","myClues":"Sent replies","received":"Replies received","noneMine":"You haven’t posted anything yet","noneClues":"No replies sent yet","noReplies":"No replies yet","possible":"Possible matches","detail":"Notice details","share":"Copy link","copy":"Copy","copied":"Copied","replyLost":"Send a tip","replyFound":"Claim this item","note":"Message to the poster","noteHint":"Share a lead or a detail only the owner would know","contact":"Your contact details","contactHint":"Email, WeChat or QQ","privateHint":"Only you and the poster can see this reply and your contact details.","send":"Send","alreadySent":"Reply sent","withdraw":"Withdraw reply","withdrawHint":"The poster will no longer see your message or contact details here.","resolveLost":"Mark as recovered","resolveFound":"Mark as returned","closed":"Resolved","closeHint":"This removes the notice from the board and deletes its photo and replies.","delete":"Delete notice","deleteHint":"The notice and all replies will be permanently deleted.","confirm":"Confirm","back":"Back","key":"Access key","keyInfo":"This browser uses a private key to manage your posts and replies. Save it before switching devices or clearing data. Never share it.","backup":"Copy current key","restore":"Import key","restoreHint":"Save your current key first. Importing switches to another set of posts.","badKey":"Invalid key or no posts to restore","invalid":"Check the required fields and text lengths.","invalidDay":"Choose a date within the past year.","privateInfo":"Remove student IDs, long numbers and email addresses from public text.","photoError":"Choose a readable image up to 12 MB.","network":"Couldn’t connect. Please try again.","unavailable":"This notice has expired, was removed or is unavailable.","slowDown":"Too many requests. Try again in a minute.","retry":"Retry","storage":"Allow browser storage before posting or replying.","refresh":"Refresh","findTitle":"Search before posting","findText":"Filter by campus and category, then search by item or place. Post if it’s missing. Related lost or found notices are suggested by campus, category and date.","contactTitle":"Exchange details privately","contactText":"Open a notice and leave a message and contact details. Posters should check My posts for replies and get in touch using the details provided.","safetyTitle":"Arrange a safe handover","safetyText":"Confirm an unpublished detail and meet in a public place on campus. Never send advance payments or verification codes. Mark the notice as resolved afterwards.","privacyTitle":"Access and retention","privacyText":"Notices and replies expire after 30 days. Closing a post deletes its photo and replies. Back up your access key in My posts. Lost keys cannot be recovered."}</script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/"><img src="/assets/mark.svg" alt="" width="39" height="39">Tongji Lost &amp; Found</a>
+      <nav class="nav" aria-label="Tongji Lost &amp; Found">
+        <a data-page="board" href="#board" aria-current="page">Noticeboard</a>
+        <a data-page="mine" href="#mine">My posts<span id="indicator" hidden></span></a>
+        <a data-page="guide" href="#guide">How it works</a>
+      </nav>
+      <div class="header-tools">
+        <details class="languages">
+          <summary aria-label="Language"><i data-icon="Globe"></i><span>English</span><i data-icon="ChevronDown"></i></summary>
+          <div class="language-list"><a lang="zh-CN" href="/">简体中文</a>
+<a lang="zh-Hant" href="/fz/">繁體中文</a>
+<a lang="en" href="/en/" aria-current="true">English<i data-icon="Check"></i></a>
+<a lang="ja" href="/ja/">日本語</a>
+<a lang="ko" href="/ko/">한국어</a>
+<a lang="de" href="/de/">Deutsch</a>
+<a lang="fr" href="/fr/">Français</a>
+<a lang="it" href="/it/">Italiano</a></div>
+        </details>
+        <button class="primary" data-open="new"><i data-icon="Plus"></i>Post a notice</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section data-view="board">
+      <section class="hero">
+        <img class="scene" src="/assets/campus.webp" alt="" width="2098" height="749" fetchpriority="high">
+        <div class="hero-copy">
+          <h1>What did you lose?</h1>
+          <form role="search" id="search">
+            <i data-icon="Search"></i>
+            <input type="search" id="query" maxlength="70" placeholder="Item, description or place" aria-label="Item, description or place" autocomplete="off">
+            <button class="primary">Search</button>
+          </form>
+          <div class="suggest"><span>Try</span><button>Student ID</button><button>Earbuds</button><button>Keys</button><button>Bottle</button></div>
+        </div>
+      </section>
+      <div id="categories" class="categories" role="group" aria-label="Category">
+        <button data-category="allCat" aria-pressed="true"><span><i data-icon="LayoutGrid"></i></span>All items</button>
+<button data-category="card" aria-pressed="false"><span><img src="/assets/card.webp" alt="" width="54" height="54"></span>IDs &amp; cards</button>
+<button data-category="digital" aria-pressed="false"><span><img src="/assets/digital.webp" alt="" width="54" height="54"></span>Electronics</button>
+<button data-category="keys" aria-pressed="false"><span><img src="/assets/keys.webp" alt="" width="54" height="54"></span>Keys</button>
+<button data-category="clothes" aria-pressed="false"><span><img src="/assets/clothes.webp" alt="" width="54" height="54"></span>Clothing</button>
+<button data-category="bags" aria-pressed="false"><span><img src="/assets/bags.webp" alt="" width="54" height="54"></span>Bags</button>
+<button data-category="daily" aria-pressed="false"><span><img src="/assets/daily.webp" alt="" width="54" height="54"></span>Daily items</button>
+<button data-category="books" aria-pressed="false"><span><img src="/assets/books.webp" alt="" width="54" height="54"></span>Books &amp; pens</button>
+<button data-category="umbrella" aria-pressed="false"><span><img src="/assets/umbrella.webp" alt="" width="54" height="54"></span>Umbrellas</button>
+<button data-category="other" aria-pressed="false"><span><img src="/assets/other.webp" alt="" width="54" height="54"></span>Other</button>
+      </div>
+      <div class="layout">
+        <section class="board panel">
+          <div class="toolbar">
+            <div class="tabs" id="kinds" role="group" aria-label="Notice type">
+              <button data-kind="all" aria-pressed="true">All posts</button>
+              <button data-kind="lost" aria-pressed="false">Lost</button>
+              <button data-kind="found" aria-pressed="false">Found</button>
+            </div>
+            <div class="filters">
+              <label><i data-icon="MapPin"></i><select id="campus" aria-label="Campus"><option value="">All campuses</option><option value="siping">Siping Road</option><option value="jiading">Jiading</option><option value="zhangwu">Zhangwu Road</option><option value="huxi">Huxi</option><option value="hubei">Hubei</option><option value="otherCampus">Elsewhere</option></select><i data-icon="ChevronDown"></i></label>
+              <label><i data-icon="ArrowUpDown"></i><select id="sort" aria-label="Sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select><i data-icon="ChevronDown"></i></label>
+            </div>
+          </div>
+          <div id="results" aria-live="polite"><p class="wait">Loading…</p></div>
+        </section>
+        <aside class="actions" aria-label="Post a notice">
+          <button class="action action-lost" data-open="lost">
+            <span><strong>I lost something</strong><span>Report a lost item<i data-icon="ArrowRight"></i></span></span>
+            <img src="/assets/lost.webp" width="100" height="100" alt="">
+          </button>
+          <button class="action action-found" data-open="found">
+            <span><strong>I found something</strong><span>Report a found item<i data-icon="ArrowRight"></i></span></span>
+            <img src="/assets/found.webp" width="100" height="100" alt="">
+          </button>
+        </aside>
+      </div>
+    </section>
+    <section data-view="mine" hidden class="subpage">
+      <header><h1>My posts</h1><button class="outline" data-open="key"><i data-icon="KeyRound"></i>Access key</button></header>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="tabs" id="my-tabs">
+            <button data-tab="posts" aria-pressed="true">My notices</button>
+            <button data-tab="sent" aria-pressed="false">Sent replies</button>
+          </div>
+          <button data-action="refresh" aria-label="Refresh" title="Refresh" class="icon-button"><i data-icon="RefreshCw"></i></button>
+        </div>
+        <div id="my-list" aria-live="polite"></div>
+      </div>
+    </section>
+    <section data-view="guide" hidden class="subpage guide">
+      <header><h1>How it works</h1></header>
+      <div class="panel"><article><i data-icon="Search"></i><div><h2>Search before posting</h2><p>Filter by campus and category, then search by item or place. Post if it’s missing. Related lost or found notices are suggested by campus, category and date.</p></div></article>
+<article><i data-icon="MessageSquare"></i><div><h2>Exchange details privately</h2><p>Open a notice and leave a message and contact details. Posters should check My posts for replies and get in touch using the details provided.</p></div></article>
+<article><i data-icon="ShieldCheck"></i><div><h2>Arrange a safe handover</h2><p>Confirm an unpublished detail and meet in a public place on campus. Never send advance payments or verification codes. Mark the notice as resolved afterwards.</p></div></article>
+<article><i data-icon="KeyRound"></i><div><h2>Access and retention</h2><p>Notices and replies expire after 30 days. Closing a post deletes its photo and replies. Back up your access key in My posts. Lost keys cannot be recovered.</p></div></article></div>
+    </section>
+  </main>
+  <footer class="wrap">An independent student project at Tongji University</footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <header>
+        <button class="icon-button" aria-label="Back" data-action="back" hidden><i data-icon="ArrowLeft"></i></button>
+        <h2 id="modal-title"></h2>
+        <button class="icon-button" aria-label="Close" data-action="dismiss"><i data-icon="X"></i></button>
+      </header>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+  <template id="compose">
+    <form id="post-form">
+      <div class="switch" role="group" aria-label="Notice type">
+        <button type="button" data-type="lost">I lost something</button>
+        <button type="button" data-type="found">I found something</button>
+      </div>
+      <label>Item name<input name="title" required maxlength="60" placeholder="e.g. Blue canvas bag"></label>
+      <div class="pair">
+        <label>Category<select required name="category"><option value="">Select</option><option value="card">IDs &amp; cards</option><option value="digital">Electronics</option><option value="keys">Keys</option><option value="clothes">Clothing</option><option value="bags">Bags</option><option value="daily">Daily items</option><option value="books">Books &amp; pens</option><option value="umbrella">Umbrellas</option><option value="other">Other</option></select></label>
+        <label>Campus<select required name="campus"><option value="">Select</option><option value="siping">Siping Road</option><option value="jiading">Jiading</option><option value="zhangwu">Zhangwu Road</option><option value="huxi">Huxi</option><option value="hubei">Hubei</option><option value="otherCampus">Elsewhere</option></select></label>
+      </div>
+      <div class="pair">
+        <label><span id="day-label"></span><input name="day" type="date" required></label>
+        <label>Location<input name="place" required maxlength="60" placeholder="e.g. Library entrance"></label>
+      </div>
+      <label><span>Description <small>(Optional)</small></span><textarea rows="3" name="description" maxlength="500" placeholder="Color, appearance or approximate time. Keep one detail private to verify ownership."></textarea></label>
+      <div class="upload">
+        <img id="preview" hidden alt="Add photo">
+        <label id="add-photo"><i data-icon="ImagePlus"></i>Add photo<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" id="file"></label>
+        <button type="button" class="text-link" id="remove-photo" hidden>Remove</button>
+        <small id="card-privacy" hidden>Photos are disabled for IDs and cards to protect personal data.</small>
+      </div>
+      <p class="hint">Notices are public for 30 days. Omit names, student numbers and contact details.</p>
+      <p class="error" role="alert"></p>
+      <div class="form-footer"><button class="outline" data-action="dismiss" type="button">Cancel</button><button class="primary" type="submit">Publish</button></div>
+    </form>
+  </template>
+  <template id="reply">
+    <form id="clue-form">
+      <label>Message to the poster<textarea name="note" rows="4" required maxlength="400" placeholder="Share a lead or a detail only the owner would know"></textarea></label>
+      <label>Your contact details<input name="contact" required minlength="3" maxlength="100" placeholder="Email, WeChat or QQ"></label>
+      <p class="hint">Only you and the poster can see this reply and your contact details.</p>
+      <p class="error" role="alert"></p>
+      <div class="form-footer"><button type="submit" class="primary"><i data-icon="Send"></i>Send</button></div>
+    </form>
+  </template>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

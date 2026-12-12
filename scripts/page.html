@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{brand}} | {{board}}</title>
+  <meta name="description" content="{{service}}. {{findText}}">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="same-origin">
+  <link rel="canonical" href="https://lost.hachile.org{{path}}">
+  {{links}}
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" as="image" href="/assets/campus.webp">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/json" id="translations">{{translations}}</script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{path}}"><img src="/assets/mark.svg" alt="" width="39" height="39">{{brand}}</a>
+      <nav class="nav" aria-label="{{brand}}">
+        <a data-page="board" href="#board" aria-current="page">{{board}}</a>
+        <a data-page="mine" href="#mine">{{mine}}<span id="indicator" hidden></span></a>
+        <a data-page="guide" href="#guide">{{guide}}</a>
+      </nav>
+      <div class="header-tools">
+        <details class="languages">
+          <summary aria-label="{{language}}"><i data-icon="Globe"></i><span>{{name}}</span><i data-icon="ChevronDown"></i></summary>
+          <div class="language-list">{{languageLinks}}</div>
+        </details>
+        <button class="primary" data-open="new"><i data-icon="Plus"></i>{{publish}}</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section data-view="board">
+      <section class="hero">
+        <img class="scene" src="/assets/campus.webp" alt="" width="2098" height="749" fetchpriority="high">
+        <div class="hero-copy">
+          <h1>{{heading}}</h1>
+          <form role="search" id="search">
+            <i data-icon="Search"></i>
+            <input type="search" id="query" maxlength="70" placeholder="{{placeholder}}" aria-label="{{placeholder}}" autocomplete="off">
+            <button class="primary">{{search}}</button>
+          </form>
+          <div class="suggest"><span>{{suggest}}</span><button>{{campusCard}}</button><button>{{headphones}}</button><button>{{keyWord}}</button><button>{{bottle}}</button></div>
+        </div>
+      </section>
+      <div id="categories" class="categories" role="group" aria-label="{{category}}">
+        {{icons}}
+      </div>
+      <div class="layout">
+        <section class="board panel">
+          <div class="toolbar">
+            <div class="tabs" id="kinds" role="group" aria-label="{{type}}">
+              <button data-kind="all" aria-pressed="true">{{all}}</button>
+              <button data-kind="lost" aria-pressed="false">{{lost}}</button>
+              <button data-kind="found" aria-pressed="false">{{found}}</button>
+            </div>
+            <div class="filters">
+              <label><i data-icon="MapPin"></i><select id="campus" aria-label="{{campus}}"><option value="">{{allCampus}}</option>{{campuses}}</select><i data-icon="ChevronDown"></i></label>
+              <label><i data-icon="ArrowUpDown"></i><select id="sort" aria-label="{{sort}}"><option value="newest">{{newest}}</option><option value="oldest">{{oldest}}</option></select><i data-icon="ChevronDown"></i></label>
+            </div>
+          </div>
+          <div id="results" aria-live="polite"><p class="wait">{{loading}}</p></div>
+        </section>
+        <aside class="actions" aria-label="{{publish}}">
+          <button class="action action-lost" data-open="lost">
+            <span><strong>{{lostAction}}</strong><span>{{lostPost}}<i data-icon="ArrowRight"></i></span></span>
+            <img src="/assets/lost.webp" width="100" height="100" alt="">
+          </button>
+          <button class="action action-found" data-open="found">
+            <span><strong>{{foundAction}}</strong><span>{{foundPost}}<i data-icon="ArrowRight"></i></span></span>
+            <img src="/assets/found.webp" width="100" height="100" alt="">
+          </button>
+        </aside>
+      </div>
+    </section>
+    <section data-view="mine" hidden class="subpage">
+      <header><h1>{{mine}}</h1><button class="outline" data-open="key"><i data-icon="KeyRound"></i>{{key}}</button></header>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="tabs" id="my-tabs">
+            <button data-tab="posts" aria-pressed="true">{{myNotices}}</button>
+            <button data-tab="sent" aria-pressed="false">{{myClues}}</button>
+          </div>
+          <button data-action="refresh" aria-label="{{refresh}}" title="{{refresh}}" class="icon-button"><i data-icon="RefreshCw"></i></button>
+        </div>
+        <div id="my-list" aria-live="polite"></div>
+      </div>
+    </section>
+    <section data-view="guide" hidden class="subpage guide">
+      <header><h1>{{guide}}</h1></header>
+      <div class="panel">{{guideContent}}</div>
+    </section>
+  </main>
+  <footer class="wrap">{{service}}</footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <header>
+        <button class="icon-button" aria-label="{{back}}" data-action="back" hidden><i data-icon="ArrowLeft"></i></button>
+        <h2 id="modal-title"></h2>
+        <button class="icon-button" aria-label="{{close}}" data-action="dismiss"><i data-icon="X"></i></button>
+      </header>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+  <template id="compose">
+    <form id="post-form">
+      <div class="switch" role="group" aria-label="{{type}}">
+        <button type="button" data-type="lost">{{lostAction}}</button>
+        <button type="button" data-type="found">{{foundAction}}</button>
+      </div>
+      <label>{{title}}<input name="title" required maxlength="60" placeholder="{{titleHint}}"></label>
+      <div class="pair">
+        <label>{{category}}<select required name="category"><option value="">{{select}}</option>{{categories}}</select></label>
+        <label>{{campus}}<select required name="campus"><option value="">{{select}}</option>{{campuses}}</select></label>
+      </div>
+      <div class="pair">
+        <label><span id="day-label"></span><input name="day" type="date" required></label>
+        <label>{{place}}<input name="place" required maxlength="60" placeholder="{{placeHint}}"></label>
+      </div>
+      <label><span>{{description}} <small>({{optional}})</small></span><textarea rows="3" name="description" maxlength="500" placeholder="{{descHint}}"></textarea></label>
+      <div class="upload">
+        <img id="preview" hidden alt="{{photo}}">
+        <label id="add-photo"><i data-icon="ImagePlus"></i>{{photo}}<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" id="file"></label>
+        <button type="button" class="text-link" id="remove-photo" hidden>{{remove}}</button>
+        <small id="card-privacy" hidden>{{cardPrivacy}}</small>
+      </div>
+      <p class="hint">{{publicHint}}</p>
+      <p class="error" role="alert"></p>
+      <div class="form-footer"><button class="outline" data-action="dismiss" type="button">{{cancel}}</button><button class="primary" type="submit">{{submit}}</button></div>
+    </form>
+  </template>
+  <template id="reply">
+    <form id="clue-form">
+      <label>{{note}}<textarea name="note" rows="4" required maxlength="400" placeholder="{{noteHint}}"></textarea></label>
+      <label>{{contact}}<input name="contact" required minlength="3" maxlength="100" placeholder="{{contactHint}}"></label>
+      <p class="hint">{{privateHint}}</p>
+      <p class="error" role="alert"></p>
+      <div class="form-footer"><button type="submit" class="primary"><i data-icon="Send"></i>{{send}}</button></div>
+    </form>
+  </template>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

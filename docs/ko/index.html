@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퉁지대 분실물 센터 | 게시판</title>
+  <meta name="description" content="퉁지대학교 학생이 운영하는 분실물 게시판. 캠퍼스와 분류를 선택해 물건이나 장소를 검색하세요. 찾지 못하면 글을 올리세요. 캠퍼스, 분류, 날짜에 맞는 상대 글을 추천합니다.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="same-origin">
+  <link rel="canonical" href="https://lost.hachile.org/ko/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lost.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lost.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://lost.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://lost.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://lost.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://lost.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://lost.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://lost.hachile.org/it/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" as="image" href="/assets/campus.webp">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/json" id="translations">{"brand":"퉁지대 분실물 센터","board":"게시판","mine":"내 게시물","guide":"이용 안내","publish":"글 쓰기","language":"언어","heading":"무엇을 찾으세요?","search":"검색","placeholder":"물건, 특징 또는 장소 검색","suggest":"검색 예시","campusCard":"학생증","headphones":"이어폰","keyWord":"열쇠","bottle":"물병","allCat":"전체 물품","card":"신분증 및 카드","digital":"전자기기","keys":"열쇠","clothes":"의류 및 잡화","bags":"가방","daily":"생활용품","books":"책과 문구","umbrella":"우산","other":"기타","all":"전체 글","lost":"분실","found":"습득","lostAction":"잃어버렸어요","foundAction":"주웠어요","lostPost":"분실물 등록","foundPost":"습득물 등록","campus":"캠퍼스","allCampus":"전체 캠퍼스","siping":"쓰핑루 캠퍼스","jiading":"자딩 캠퍼스","zhangwu":"장우루 캠퍼스","huxi":"후시 캠퍼스","hubei":"후베이 캠퍼스","otherCampus":"기타 장소","newest":"최신순","oldest":"오래된 순","sort":"정렬","empty":"아직 게시물이 없어요","noResults":"검색 결과가 없습니다","reset":"필터 초기화","more":"더 보기","loading":"불러오는 중…","service":"퉁지대학교 학생이 운영하는 분실물 게시판","type":"게시물 유형","title":"물품명","titleHint":"예: 파란색 에코백","category":"분류","select":"선택하세요","place":"장소","placeHint":"예: 도서관 입구","lostDay":"분실일","foundDay":"습득일","description":"물품 설명","descHint":"색상, 생김새, 대략적인 시간 등을 적고 확인용 특징 하나는 남겨 두세요","optional":"선택 사항","photo":"사진 추가","remove":"제거","cardPrivacy":"개인정보 보호를 위해 신분증과 카드 사진은 올릴 수 없습니다.","publicHint":"글은 30일 동안 공개됩니다. 이름, 학번, 연락처는 제외하세요.","submit":"등록하기","cancel":"취소","close":"닫기","edit":"글 수정","save":"변경 사항 저장","saved":"저장했습니다","posted":"등록했습니다. 내 게시물에서 제보를 확인하세요.","myNotices":"내가 쓴 글","myClues":"보낸 제보","received":"받은 제보","noneMine":"아직 작성한 글이 없습니다","noneClues":"아직 보낸 제보가 없습니다","noReplies":"아직 받은 제보가 없습니다","possible":"관련 게시물","detail":"게시물 상세","share":"링크 복사","copy":"복사","copied":"복사했습니다","replyLost":"제보하기","replyFound":"내 물건 찾기","note":"게시자에게 보낼 메시지","noteHint":"단서나 주인만 알 수 있는 특징을 적어 주세요","contact":"연락처","contactHint":"이메일, 위챗 또는 QQ","privateHint":"메시지와 연락처는 본인과 게시자만 볼 수 있습니다.","send":"보내기","alreadySent":"제보를 보냈습니다","withdraw":"제보 취소","withdrawHint":"게시자가 이곳에서 메시지와 연락처를 더 이상 볼 수 없게 됩니다.","resolveLost":"찾았어요","resolveFound":"돌려줬어요","closed":"해결 완료","closeHint":"게시판에서 글이 내려가고 사진과 받은 제보가 삭제됩니다.","delete":"글 삭제","deleteHint":"글과 모든 제보가 영구적으로 삭제됩니다.","confirm":"확인","back":"뒤로","key":"관리 키","keyInfo":"이 브라우저의 관리 키로 글과 제보를 관리합니다. 기기를 바꾸거나 데이터를 지우기 전에 백업하고 다른 사람에게 공유하지 마세요.","backup":"현재 키 복사","restore":"키 가져오기","restoreHint":"현재 키를 먼저 보관하세요. 가져오면 다른 게시 기록으로 전환됩니다.","badKey":"유효하지 않은 키이거나 복원할 기록이 없습니다","invalid":"필수 항목과 글자 수를 확인하세요","invalidDay":"최근 1년 이내의 날짜를 선택하세요","privateInfo":"공개 글에서 학번, 긴 숫자와 이메일을 지워 주세요","photoError":"12MB 이하의 이미지 파일을 선택하세요","network":"연결할 수 없습니다. 다시 시도하세요.","unavailable":"만료되거나 삭제되어 볼 수 없는 글입니다.","slowDown":"잠시 후 다시 시도하세요.","retry":"다시 시도","storage":"게시하거나 답장하려면 브라우저 저장 공간을 허용하세요.","refresh":"새로고침","findTitle":"먼저 검색해 보세요","findText":"캠퍼스와 분류를 선택해 물건이나 장소를 검색하세요. 찾지 못하면 글을 올리세요. 캠퍼스, 분류, 날짜에 맞는 상대 글을 추천합니다.","contactTitle":"비공개로 확인하기","contactText":"게시물을 열어 메시지와 연락처를 보내세요. 게시자는 내 게시물에서 답장을 확인한 뒤 남겨진 연락처로 연락하세요.","safetyTitle":"안전하게 전달하기","safetyText":"공개하지 않은 특징을 확인한 뒤 교내 공개된 장소에서 만나세요. 선입금이나 인증번호 공유를 피하고 전달 후 완료로 표시하세요.","privacyTitle":"관리 및 보관 기간","privacyText":"게시물과 제보는 30일 후 삭제됩니다. 글을 종료하면 사진과 제보가 삭제됩니다. 내 게시물에서 관리 키를 백업하세요. 분실 시 복구할 수 없습니다."}</script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/ko/"><img src="/assets/mark.svg" alt="" width="39" height="39">퉁지대 분실물 센터</a>
+      <nav class="nav" aria-label="퉁지대 분실물 센터">
+        <a data-page="board" href="#board" aria-current="page">게시판</a>
+        <a data-page="mine" href="#mine">내 게시물<span id="indicator" hidden></span></a>
+        <a data-page="guide" href="#guide">이용 안내</a>
+      </nav>
+      <div class="header-tools">
+        <details class="languages">
+          <summary aria-label="언어"><i data-icon="Globe"></i><span>한국어</span><i data-icon="ChevronDown"></i></summary>
+          <div class="language-list"><a lang="zh-CN" href="/">简体中文</a>
+<a lang="zh-Hant" href="/fz/">繁體中文</a>
+<a lang="en" href="/en/">English</a>
+<a lang="ja" href="/ja/">日本語</a>
+<a lang="ko" href="/ko/" aria-current="true">한국어<i data-icon="Check"></i></a>
+<a lang="de" href="/de/">Deutsch</a>
+<a lang="fr" href="/fr/">Français</a>
+<a lang="it" href="/it/">Italiano</a></div>
+        </details>
+        <button class="primary" data-open="new"><i data-icon="Plus"></i>글 쓰기</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section data-view="board">
+      <section class="hero">
+        <img class="scene" src="/assets/campus.webp" alt="" width="2098" height="749" fetchpriority="high">
+        <div class="hero-copy">
+          <h1>무엇을 찾으세요?</h1>
+          <form role="search" id="search">
+            <i data-icon="Search"></i>
+            <input type="search" id="query" maxlength="70" placeholder="물건, 특징 또는 장소 검색" aria-label="물건, 특징 또는 장소 검색" autocomplete="off">
+            <button class="primary">검색</button>
+          </form>
+          <div class="suggest"><span>검색 예시</span><button>학생증</button><button>이어폰</button><button>열쇠</button><button>물병</button></div>
+        </div>
+      </section>
+      <div id="categories" class="categories" role="group" aria-label="분류">
+        <button data-category="allCat" aria-pressed="true"><span><i data-icon="LayoutGrid"></i></span>전체 물품</button>
+<button data-category="card" aria-pressed="false"><span><img src="/assets/card.webp" alt="" width="54" height="54"></span>신분증 및 카드</button>
+<button data-category="digital" aria-pressed="false"><span><img src="/assets/digital.webp" alt="" width="54" height="54"></span>전자기기</button>
+<button data-category="keys" aria-pressed="false"><span><img src="/assets/keys.webp" alt="" width="54" height="54"></span>열쇠</button>
+<button data-category="clothes" aria-pressed="false"><span><img src="/assets/clothes.webp" alt="" width="54" height="54"></span>의류 및 잡화</button>
+<button data-category="bags" aria-pressed="false"><span><img src="/assets/bags.webp" alt="" width="54" height="54"></span>가방</button>
+<button data-category="daily" aria-pressed="false"><span><img src="/assets/daily.webp" alt="" width="54" height="54"></span>생활용품</button>
+<button data-category="books" aria-pressed="false"><span><img src="/assets/books.webp" alt="" width="54" height="54"></span>책과 문구</button>
+<button data-category="umbrella" aria-pressed="false"><span><img src="/assets/umbrella.webp" alt="" width="54" height="54"></span>우산</button>
+<button data-category="other" aria-pressed="false"><span><img src="/assets/other.webp" alt="" width="54" height="54"></span>기타</button>
+      </div>
+      <div class="layout">
+        <section class="board panel">
+          <div class="toolbar">
+            <div class="tabs" id="kinds" role="group" aria-label="게시물 유형">
+              <button data-kind="all" aria-pressed="true">전체 글</button>
+              <button data-kind="lost" aria-pressed="false">분실</button>
+              <button data-kind="found" aria-pressed="false">습득</button>
+            </div>
+            <div class="filters">
+              <label><i data-icon="MapPin"></i><select id="campus" aria-label="캠퍼스"><option value="">전체 캠퍼스</option><option value="siping">쓰핑루 캠퍼스</option><option value="jiading">자딩 캠퍼스</option><option value="zhangwu">장우루 캠퍼스</option><option value="huxi">후시 캠퍼스</option><option value="hubei">후베이 캠퍼스</option><option value="otherCampus">기타 장소</option></select><i data-icon="ChevronDown"></i></label>
+              <label><i data-icon="ArrowUpDown"></i><select id="sort" aria-label="정렬"><option value="newest">최신순</option><option value="oldest">오래된 순</option></select><i data-icon="ChevronDown"></i></label>
+            </div>
+          </div>
+          <div id="results" aria-live="polite"><p class="wait">불러오는 중…</p></div>
+        </section>
+        <aside class="actions" aria-label="글 쓰기">
+          <button class="action action-lost" data-open="lost">
+            <span><strong>잃어버렸어요</strong><span>분실물 등록<i data-icon="ArrowRight"></i></span></span>
+            <img src="/assets/lost.webp" width="100" height="100" alt="">
+          </button>
+          <button class="action action-found" data-open="found">
+            <span><strong>주웠어요</strong><span>습득물 등록<i data-icon="ArrowRight"></i></span></span>
+            <img src="/assets/found.webp" width="100" height="100" alt="">
+          </button>
+        </aside>
+      </div>
+    </section>
+    <section data-view="mine" hidden class="subpage">
+      <header><h1>내 게시물</h1><button class="outline" data-open="key"><i data-icon="KeyRound"></i>관리 키</button></header>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="tabs" id="my-tabs">
+            <button data-tab="posts" aria-pressed="true">내가 쓴 글</button>
+            <button data-tab="sent" aria-pressed="false">보낸 제보</button>
+          </div>
+          <button data-action="refresh" aria-label="새로고침" title="새로고침" class="icon-button"><i data-icon="RefreshCw"></i></button>
+        </div>
+        <div id="my-list" aria-live="polite"></div>
+      </div>
+    </section>
+    <section data-view="guide" hidden class="subpage guide">
+      <header><h1>이용 안내</h1></header>
+      <div class="panel"><article><i data-icon="Search"></i><div><h2>먼저 검색해 보세요</h2><p>캠퍼스와 분류를 선택해 물건이나 장소를 검색하세요. 찾지 못하면 글을 올리세요. 캠퍼스, 분류, 날짜에 맞는 상대 글을 추천합니다.</p></div></article>
+<article><i data-icon="MessageSquare"></i><div><h2>비공개로 확인하기</h2><p>게시물을 열어 메시지와 연락처를 보내세요. 게시자는 내 게시물에서 답장을 확인한 뒤 남겨진 연락처로 연락하세요.</p></div></article>
+<article><i data-icon="ShieldCheck"></i><div><h2>안전하게 전달하기</h2><p>공개하지 않은 특징을 확인한 뒤 교내 공개된 장소에서 만나세요. 선입금이나 인증번호 공유를 피하고 전달 후 완료로 표시하세요.</p></div></article>
+<article><i data-icon="KeyRound"></i><div><h2>관리 및 보관 기간</h2><p>게시물과 제보는 30일 후 삭제됩니다. 글을 종료하면 사진과 제보가 삭제됩니다. 내 게시물에서 관리 키를 백업하세요. 분실 시 복구할 수 없습니다.</p></div></article></div>
+    </section>
+  </main>
+  <footer class="wrap">퉁지대학교 학생이 운영하는 분실물 게시판</footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <header>
+        <button class="icon-button" aria-label="뒤로" data-action="back" hidden><i data-icon="ArrowLeft"></i></button>
+        <h2 id="modal-title"></h2>
+        <button class="icon-button" aria-label="닫기" data-action="dismiss"><i data-icon="X"></i></button>
+      </header>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+  <template id="compose">
+    <form id="post-form">
+      <div class="switch" role="group" aria-label="게시물 유형">
+        <button type="button" data-type="lost">잃어버렸어요</button>
+        <button type="button" data-type="found">주웠어요</button>
+      </div>
+      <label>물품명<input name="title" required maxlength="60" placeholder="예: 파란색 에코백"></label>
+      <div class="pair">
+        <label>분류<select required name="category"><option value="">선택하세요</option><option value="card">신분증 및 카드</option><option value="digital">전자기기</option><option value="keys">열쇠</option><option value="clothes">의류 및 잡화</option><option value="bags">가방</option><option value="daily">생활용품</option><option value="books">책과 문구</option><option value="umbrella">우산</option><option value="other">기타</option></select></label>
+        <label>캠퍼스<select required name="campus"><option value="">선택하세요</option><option value="siping">쓰핑루 캠퍼스</option><option value="jiading">자딩 캠퍼스</option><option value="zhangwu">장우루 캠퍼스</option><option value="huxi">후시 캠퍼스</option><option value="hubei">후베이 캠퍼스</option><option value="otherCampus">기타 장소</option></select></label>
+      </div>
+      <div class="pair">
+        <label><span id="day-label"></span><input name="day" type="date" required></label>
+        <label>장소<input name="place" required maxlength="60" placeholder="예: 도서관 입구"></label>
+      </div>
+      <label><span>물품 설명 <small>(선택 사항)</small></span><textarea rows="3" name="description" maxlength="500" placeholder="색상, 생김새, 대략적인 시간 등을 적고 확인용 특징 하나는 남겨 두세요"></textarea></label>
+      <div class="upload">
+        <img id="preview" hidden alt="사진 추가">
+        <label id="add-photo"><i data-icon="ImagePlus"></i>사진 추가<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" id="file"></label>
+        <button type="button" class="text-link" id="remove-photo" hidden>제거</button>
+        <small id="card-privacy" hidden>개인정보 보호를 위해 신분증과 카드 사진은 올릴 수 없습니다.</small>
+      </div>
+      <p class="hint">글은 30일 동안 공개됩니다. 이름, 학번, 연락처는 제외하세요.</p>
+      <p class="error" role="alert"></p>
+      <div class="form-footer"><button class="outline" data-action="dismiss" type="button">취소</button><button class="primary" type="submit">등록하기</button></div>
+    </form>
+  </template>
+  <template id="reply">
+    <form id="clue-form">
+      <label>게시자에게 보낼 메시지<textarea name="note" rows="4" required maxlength="400" placeholder="단서나 주인만 알 수 있는 특징을 적어 주세요"></textarea></label>
+      <label>연락처<input name="contact" required minlength="3" maxlength="100" placeholder="이메일, 위챗 또는 QQ"></label>
+      <p class="hint">메시지와 연락처는 본인과 게시자만 볼 수 있습니다.</p>
+      <p class="error" role="alert"></p>
+      <div class="form-footer"><button type="submit" class="primary"><i data-icon="Send"></i>보내기</button></div>
+    </form>
+  </template>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tongji-lost-api",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "lost-api.hachile.org", "custom_domain": true }],
+  "vars": { "SITE_ORIGIN": "https://lost.hachile.org" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "tongji-lost",
+    "database_id": "4322b906-de74-46a8-ac04-25b583ec5dc7",
+    "migrations_dir": "worker/migrations"
+  }],
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "360584", "simple": { "limit": 15, "period": 60 } }
+  ],
+  "triggers": { "crons": ["17 19 * * *"] }
+}
